@@ -1,0 +1,14 @@
+{
+  "name": "yaozhu-vendor",
+  "private": true,
+  "type": "module",
+  "description": "Bundles the browser libraries that are committed in public/vendor.",
+  "scripts": {
+    "build": "esbuild three-entry.js --bundle --minify --format=esm --legal-comments=none --outfile=../../public/vendor/three.js --banner:js='/* three.js 0.188.0, MIT licence, https://threejs.org */' && esbuild qr-entry.js --bundle --minify --format=esm --legal-comments=none --outfile=../../public/vendor/qr.js --banner:js='/* qrcode-generator 2.0.4, MIT licence, https://github.com/kazuhikoarase/qrcode-generator */'"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "qrcode-generator": "2.0.4",
+    "three": "0.188.0"
+  }
+}
