@@ -1,0 +1,18 @@
+{
+  "name": "yaozhu",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A 3D raffle machine for the big screen: numbers, cards or names, seven themes, and a live view for every phone",
+  "scripts": {
+    "start": "node server/index.js",
+    "lan": "node server/index.js --lan",
+    "test": "node --test \"test/*.test.js\"",
+    "forget-password": "node server/index.js --forget-password"
+  },
+  "license": "MIT",
+  "repository": "github:Thorkee/yaozhu",
+  "keywords": ["raffle", "lucky-draw", "lottery", "bingo", "giveaway", "wedding", "threejs"],
+  "engines": {
+    "node": ">=22"
+  }
+}
