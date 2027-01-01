@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="{{themeColor}}">
+  <meta name="robots" content="noindex">
+  <title>{{adminTitle}}</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="preload" href="{{font}}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/admin.css">
+  <style id="theme">{{style}}</style>
+  <script type="application/json" id="facts">{{facts}}</script>
+</head>
+<body data-view="loading">
+  <form id="gate" class="gate" novalidate>
+    <span class="ball" aria-hidden="true">8</span>
+    <h1 id="gate-title">{{adminTitle}}</h1>
+    <p id="gate-note"></p>
+    <label class="unseen" for="password">{{password}}</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="{{password}}">
+    <p class="error" id="gate-error" role="alert"></p>
+    <button class="solid" type="submit">{{signIn}}</button>
+  </form>
+
+  <div id="desk">
+    <section class="now" aria-labelledby="now-title">
+      <header class="bar">
+        <span class="brand">{{adminTitle}}</span>
+        <nav><a href="/" target="_blank" rel="noopener">{{openStage}}</a><button id="logout" type="button">{{signOut}}</button></nav>
+      </header>
+      <div class="inner">
+        <p class="eyebrow">{{nextUp}}</p>
+        <h1 id="now-title"></h1>
+        <div id="now-slots" class="slots big"></div>
+        <p id="now-note" class="note" aria-live="polite"></p>
+      </div>
+      <div class="inner tabs" role="tablist">
+        <button id="tab-draw" type="button" role="tab" aria-controls="panel-draw">{{tabDraw}}</button>
+        <button id="tab-look" type="button" role="tab" aria-controls="panel-look">{{tabLook}}</button>
+      </div>
+    </section>
+
+    <div id="panel-draw" class="inner sheet" role="tabpanel" aria-labelledby="tab-draw">
+      <section aria-labelledby="rules-title">
+        <div class="heading"><h2 id="rules-title">{{inTheBall}}</h2><span id="rules-saved" class="saved" aria-live="polite"></span></div>
+        <form id="rules" class="list" novalidate>
+          <div class="line">
+            <span>{{numbersFrom}} <input id="min" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="{{from}}"> {{upTo}} <input id="max" inputmode="numeric" autocomplete="off" maxlength="6" aria-label="{{to}}"></span>
+            <input id="numbers" type="checkbox" role="switch" aria-label="{{numbersFrom}}">
+          </div>
+          <label class="line"><span>{{deckOf54}}</span><input id="cards" type="checkbox" role="switch"></label>
+          <label class="line" id="names-line"><span id="names-label"></span><input id="names" type="checkbox" role="switch"></label>
+          <label class="line"><span>{{atOnce}}</span><input id="count" inputmode="numeric" autocomplete="off" maxlength="2"></label>
+          <label class="line"><span>{{neverTwice}}</span><input id="unique" type="checkbox" role="switch"></label>
+        </form>
+        <p id="rules-error" class="error" role="alert"></p>
+      </section>
+
+      <div class="pair">
+        <section aria-labelledby="names-title">
+          <div class="heading"><h2 id="names-title">{{names}}</h2><span id="names-saved" class="saved" aria-live="polite"></span></div>
+          <p class="hint" id="names-hint">{{namesHint}}</p>
+          <textarea id="names-list" rows="8" spellcheck="false" autocomplete="off" aria-labelledby="names-title" aria-describedby="names-hint" placeholder="{{namesPlaceholder}}"></textarea>
+          <p id="names-error" class="error" role="alert"></p>
+          <button id="save-names" class="solid small" type="button" disabled>{{saveNames}}</button>
+        </section>
+        <section aria-labelledby="prizes-title">
+          <div class="heading"><h2 id="prizes-title">{{prizes}}</h2><span id="prizes-saved" class="saved" aria-live="polite"></span></div>
+          <p class="hint" id="prizes-hint">{{prizesHint}}</p>
+          <textarea id="prizes-list" rows="8" spellcheck="false" autocomplete="off" aria-labelledby="prizes-title" aria-describedby="prizes-hint" placeholder="{{prizesPlaceholder}}"></textarea>
+          <p id="prizes-error" class="error" role="alert"></p>
+          <button id="save-prizes" class="solid small" type="button" disabled>{{savePrizes}}</button>
+        </section>
+      </div>
+
+      <section id="past-section" aria-labelledby="past-title">
+        <div class="heading"><h2 id="past-title">{{drawn}}</h2></div>
+        <ol id="past" class="rows"></ol>
+        <button id="older" class="link" type="button"></button>
+      </section>
+
+      <section id="choosing-section" aria-labelledby="choosing-title">
+        <label class="heading"><h2 id="choosing-title">{{choosing}}</h2><input id="presets" type="checkbox" role="switch" aria-describedby="choosing-hint"></label>
+        <p class="hint" id="choosing-hint">{{choosingHint}}</p>
+        <div id="choosing">
+          <ol id="later" class="rows"></ol>
+          <form id="jump" novalidate><label>{{jump}} <input id="jump-to" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="{{which}}"> {{jumpAfter}}</label><button type="submit">{{add}}</button></form>
+          <p id="jump-error" class="error" role="alert"></p>
+        </div>
+      </section>
+
+      <section class="foot">
+        <button id="open-reset" class="link" type="button">{{reset}}</button>
+        <button id="open-password" class="link" type="button">{{changePassword}}</button>
+      </section>
+    </div>
+
+    <form id="panel-look" class="inner sheet" role="tabpanel" aria-labelledby="tab-look" novalidate>
+      <section aria-labelledby="theme-title">
+        <div class="heading"><h2 id="theme-title">{{theme}}</h2><span id="look-saved" class="saved" aria-live="polite"></span></div>
+        <p id="look-error" class="error" role="alert"></p>
+        <div id="themes" role="radiogroup" aria-labelledby="theme-title"></div>
+      </section>
+
+      <section aria-labelledby="event-title">
+        <div class="heading"><h2 id="event-title">{{event}}</h2></div>
+        <div class="list">
+          <label class="line"><span>{{eventName}}</span><input id="title" class="wide" autocomplete="off" maxlength="40" placeholder="{{eventPlaceholder}}"></label>
+          <label class="line"><span>{{language}}</span><select id="lang"><option value="auto">{{auto}}</option></select></label>
+          <label class="line"><span>{{watching}}</span><input id="watch" type="checkbox" role="switch"></label>
+        </div>
+      </section>
+
+      <section aria-labelledby="colors-title">
+        <div class="heading"><h2 id="colors-title">{{colors}}</h2><button id="own-colors" class="link" type="button">{{themeColors}}</button></div>
+        <div class="list">
+          <label class="line"><span>{{mainColor}}</span><input id="main" type="color"></label>
+          <label class="line"><span>{{accentColor}}</span><input id="accent" type="color"></label>
+          <label class="line" id="symbol-line"><span>{{symbol}}<small>{{symbolHint}}</small></span><input id="symbol" class="short" autocomplete="off" maxlength="8"></label>
+        </div>
+      </section>
+
+      <section aria-labelledby="show-title">
+        <div class="heading"><h2 id="show-title">{{show}}</h2></div>
+        <div class="list">
+          <div class="line"><span id="pace-label">{{pace}}</span>
+            <span class="choice" role="radiogroup" aria-labelledby="pace-label">
+              <label><input type="radio" name="pace" value="quick"><span>{{paceQuick}}</span></label>
+              <label><input type="radio" name="pace" value="normal"><span>{{paceNormal}}</span></label>
+              <label><input type="radio" name="pace" value="slow"><span>{{paceSlow}}</span></label>
+            </span>
+          </div>
+          <div class="line"><label for="music">{{music}}</label>
+            <span class="both"><button id="listen" class="soft" type="button">{{listen}}</button><select id="music"><option value="theme">{{musicTheme}}</option><option value="off">{{musicOff}}</option></select></span>
+          </div>
+          <label class="line"><span>{{flashes}}<small>{{flashesHint}}</small></span><input id="flashes" type="checkbox" role="switch"></label>
+        </div>
+      </section>
+
+      <section aria-labelledby="dancers-title">
+        <label class="heading"><h2 id="dancers-title">{{dancers}}</h2><input id="dancers" type="checkbox" role="switch"></label>
+        <div id="people" class="pair"></div>
+        <p class="hint" id="face-hint">{{faceHint}}</p>
+        <p id="face-error" class="error" role="alert"></p>
+      </section>
+    </form>
+  </div>
+
+  <template id="person">
+    <fieldset class="person">
+      <canvas width="264" height="264" aria-hidden="true"></canvas>
+      <div class="list">
+        <h3></h3>
+        <label class="line"><span>{{outfit}}</span><select name="wear"><option value="gown">{{gown}}</option><option value="suit">{{suit}}</option></select></label>
+        <label class="line"><span>{{skin}}</span><input name="skin" type="color"></label>
+        <label class="line"><span>{{hair}}</span><input name="hair" type="color"></label>
+        <div class="line"><button type="button" class="soft add-face">{{ownFace}}</button><button type="button" class="link remove-face">{{removeFace}}</button><input type="file" accept="image/png,image/jpeg,image/webp" hidden></div>
+      </div>
+    </fieldset>
+  </template>
+
+  <dialog id="crop" aria-labelledby="crop-title">
+    <form novalidate>
+      <h2 id="crop-title">{{fitFace}}</h2>
+      <p>{{fitHint}}</p>
+      <canvas id="crop-view" width="640" height="720"></canvas>
+      <label>{{zoom}}<input id="crop-zoom" type="range" min="1" max="6" step="0.01" value="1"></label>
+      <div class="buttons"><button type="button" class="cancel">{{cancel}}</button><button type="submit" class="solid">{{usePhoto}}</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="picker" aria-labelledby="picker-title">
+    <form novalidate>
+      <button type="button" class="close" aria-label="{{close}}"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <h2 id="picker-title" tabindex="-1"></h2>
+      <div class="by-number">
+        <label id="by-number">{{pickNumber}} <input id="picker-number" inputmode="numeric" autocomplete="off" maxlength="6"></label>
+        <button type="submit" id="picker-use" class="solid">{{pickThis}}</button>
+        <button type="button" id="picker-random">{{pickRandom}}</button>
+      </div>
+      <p class="error" id="picker-error" role="alert"></p>
+      <div id="picker-people"><label class="find">{{pickName}} <input id="picker-find" autocomplete="off" placeholder="{{findName}}" aria-label="{{findName}}"></label><div id="picker-names"></div></div>
+      <div id="picker-cards"><p>{{pickCard}}</p><div id="picker-deck"></div></div>
+    </form>
+  </dialog>
+
+  <dialog id="reset-box" aria-labelledby="reset-title">
+    <form method="dialog">
+      <h2 id="reset-title">{{resetTitle}}</h2>
+      <p>{{resetNote}}</p>
+      <label class="check" id="clear-line"><input id="clear-presets" type="checkbox" role="switch"> {{clearChosen}}</label>
+      <div class="buttons"><button type="submit" value="no">{{cancel}}</button><button type="submit" value="yes" class="solid">{{clear}}</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="password-box" aria-labelledby="password-title">
+    <form novalidate>
+      <h2 id="password-title">{{changePassword}}</h2>
+      <label>{{oldPassword}}<input id="old-password" type="password" autocomplete="current-password"></label>
+      <label>{{newPassword}}<input id="new-password" type="password" autocomplete="new-password"></label>
+      <p class="error" id="password-error" role="alert"></p>
+      <div class="buttons"><button type="button" class="cancel">{{cancel}}</button><button type="submit" class="solid">{{savePassword}}</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="/admin.js"></script>
+</body>
+</html>

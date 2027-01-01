@@ -1,0 +1,62 @@
+/* Shared by all pages. The colors and fonts of the chosen theme are written into each page by the server (see cssOf in themes.js). */
+@font-face { font-family: "Alfa Slab One"; src: url("/fonts/alfa-slab-one.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Limelight"; src: url("/fonts/limelight.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Abril Fatface"; src: url("/fonts/abril-fatface.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Bagel Fat One"; src: url("/fonts/bagel-fat-one.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Sansita Swashed"; src: url("/fonts/sansita-swashed.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Archivo Black"; src: url("/fonts/archivo-black.woff2") format("woff2"); font-display: block; }
+/* The Chinese characters of the app itself, 50 KB. The full set is only fetched when a name or a title needs more. */
+@font-face { font-family: "Yaozhu Black"; src: url("/fonts/yaozhu-black.woff2") format("woff2"); font-weight: 900; font-display: block; }
+@font-face { font-family: "Yaozhu Black All"; src: url("/fonts/noto-sans-sc-black.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+
+:root {
+  --text: system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --out: cubic-bezier(.2, .8, .2, 1);
+  --hair: color-mix(in srgb, var(--ink) 13%, transparent); /* thin lines on paper */
+  --soft: color-mix(in srgb, var(--shade) 26%, transparent); /* small shadows */
+  --deep: color-mix(in srgb, var(--shade) 55%, transparent); /* large shadows */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--text); -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: default; }
+h1, h2, h3, p, ol, fieldset { margin: 0; padding: 0; }
+ol { list-style: none; }
+svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Small balls inside the pages */
+.ball {
+  --size: 44px;
+  display: inline-grid; place-items: center; flex: none;
+  width: var(--size); height: var(--size); border-radius: 50%;
+  font-family: var(--numerals); font-size: calc(var(--size) * var(--fit, .46)); line-height: 1; color: var(--strong);
+  background:
+    radial-gradient(circle at 33% 24%, #fff 0 7%, #fff0 20%),
+    radial-gradient(circle at 40% 30%, #fffefc 0%, #fff8ec 46%, #e9dccb 82%, #c9b7a3 100%);
+  box-shadow: 0 calc(var(--size) * .05) calc(var(--size) * .12) var(--soft);
+}
+
+/* Small playing cards, as tall as the balls so they line up */
+.ball.card {
+  width: calc(var(--size) * .75); border-radius: calc(var(--size) * .13); padding: calc(var(--size) * .07) 0 calc(var(--size) * .09);
+  grid-template-rows: 1fr auto; gap: calc(var(--size) * .03); align-items: center;
+  background: #fffdf8; box-shadow: 0 0 0 1px #0000001f, 0 calc(var(--size) * .05) calc(var(--size) * .12) var(--soft);
+}
+.ball.card b { font-weight: 400; font-size: calc(var(--size) * .44); line-height: .95; }
+.ball.card svg { width: calc(var(--size) * .36); height: calc(var(--size) * .36); fill: currentColor; stroke: none; }
+.ball.card.black { color: #17171d; }
+.ball.card.red { color: #d3220f; }
+.ball.card.joker b { font-weight: 900; font-size: calc(var(--size) * .205); white-space: nowrap; }
+.ball.card.joker b:lang(zh) { font-family: var(--display); font-size: calc(var(--size) * .31); }
+
+/* Names: a tag as tall as the balls */
+.ball.name {
+  display: inline-block; width: auto; max-width: 100%; height: auto; min-height: calc(var(--size) * .8); border-radius: calc(var(--size) * .4);
+  padding: calc(var(--size) * .17) calc(var(--size) * .4); font-family: var(--text); font-weight: 650; font-size: calc(var(--size) * .4); line-height: 1.15;
+  background: #fffdf8; box-shadow: 0 0 0 1px #00000014, 0 calc(var(--size) * .05) calc(var(--size) * .12) var(--soft); overflow-wrap: anywhere;
+}
