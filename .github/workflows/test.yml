@@ -1,0 +1,29 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t yaozhu .
+      - run: docker run -d -p 4780:4780 -v yaozhu:/data -e SETUP_CODE=only-for-this-test yaozhu
+      - name: It answers, and the first password can be set with the code
+        run: |
+          curl --retry 10 --retry-delay 1 --retry-all-errors -fsS http://localhost:4780/watch > /dev/null
+          curl -fsS -H 'Content-Type: application/json' -d '{"password":"only-for-this-test","code":"only-for-this-test"}' http://localhost:4780/api/admin/setup > /dev/null
